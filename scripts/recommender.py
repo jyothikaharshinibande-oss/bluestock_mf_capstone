@@ -11,7 +11,6 @@ metrics = pd.read_csv(
 )
 
 recommended = metrics[
-
     (metrics["sharpe"] >
      metrics["sharpe"].median())
 
@@ -19,21 +18,19 @@ recommended = metrics[
 
     (metrics["volatility"] <
      metrics["volatility"].median())
-
-]
+].copy()
 
 recommended["score"] = (
 
-    recommended["sharpe"]*0.5
+    recommended["sharpe"] * 0.5
 
     +
 
-    recommended["cagr"]*0.3
+    recommended["cagr"] * 0.3
 
     -
 
-    recommended["volatility"]*0.2
-
+    recommended["volatility"] * 0.2
 )
 
 recommended = recommended.sort_values(
@@ -42,14 +39,11 @@ recommended = recommended.sort_values(
 )
 
 recommended.to_csv(
-
     BASE_DIR /
     "data" /
     "processed" /
     "recommended_funds.csv",
-
     index=False
-
 )
 
-print("Recommendations generated.")
+print("recommended_funds.csv generated successfully.")
